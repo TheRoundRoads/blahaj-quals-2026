@@ -43,9 +43,7 @@ def Flag(x):
 
 def PRESS_START():
     print(f'{g = }\n{q = }\n{h = }\n')
-    while True:    
-        for k, v in db.items():
-            print(f"{k}: {v}")
+    while True:
         choice = int(input("------------\n1.Club\n2.Step\n3.Clubstep\n4.Flag\n------------\n>> ")) % 4
         inputs = [int(i) for i in str(input("Enter Inputs\n>> ")).split(',')]
         response = [Flag, Club, Step, Clubstep][choice](*inputs)

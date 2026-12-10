@@ -58,7 +58,11 @@ Since we want to run Pohlig-Hellman, the order should ideally be smooth. However
 2 * 18934907378281408535728628720781660965909
 ```
 
-Next, we may want to consider a mathematically-related group which is $F_{q^2}$. Similarly, there will be $q^2-1=(q+1)(q-1)$ elements in the group (excluding 0).
+Next, we may want to consider a mathematically-related group which is $F_{q^2}$. 
+
+Now we can define a new element $i$ such that $i^2=-1 \bmod q$. Elements in $F_{q^2}$ are represented as $a+bi$, where $a,b \in F_q$. There are a total of $q^2$ elements in $F_{q^2}$.
+
+Similarly, there will be $q^2-1=(q+1)(q-1)$ elements in the multiplicative group $F_{q^2}^{\times}$ (excluding 0).
 
 If we try to factor $q+1$, we see that it is a smooth order:
 ```python
