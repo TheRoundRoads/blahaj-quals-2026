@@ -86,9 +86,23 @@ def get_coeffs(element):
     real, img = f[0], f[1]
     return real, img
 
+def square_and_multiply(base_a, base_b, power):
+    result = (g, 1)
+
+    while power:
+        if power & 1 == 1:
+            result = multiply(result, base)
+            
+
+
+
 
 def pohlig_hellman(generator, a_encoded, b_encoded, order):
-    return
+    for fac, exp in factor(order):
+        # compute w^(N/r) = (u^(N/r))^x_0, where x_0 = k mod r
+        raise_both_powers = order // fac
+
+
 
 # Part 3: calculate x from a, b
 
