@@ -1,15 +1,43 @@
 # Back on track
-For this challenge we are given 2 ciphertext, one encrypted with CTR and the other with GCM using the same key.
+## Overview
+|Difficulty|Solves|
+|-|-|
+|Medium|53|
+
+Concepts:
+- AES-GCM, AES-CTR
+
+dist.py:
+```python
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import pad
+from os import urandom
+
+PREFIX = b'HEREISYOURPASSWORD: '
+message = b'?????????????????????????'
+key = urandom(16)
+iv = b'IV' * 6
+
+pt = pad(iv + PREFIX + message, 16)
+cipher1 = AES.new(key, AES.MODE_CTR, nonce=iv)
+cipher2 = AES.new(key, AES.MODE_GCM, nonce=iv)
+ct1 = cipher1.encrypt(pt)
+ct2, tag = cipher2.encrypt_and_digest(pt)
+
+print("ct1:", ct1.hex())
+print("ct2:", ct2.hex())
+print("tag:", tag.hex())
+"""
+ct1: aea456996ef24c4b05d47b4f4fde98394f2e54246871ceea09883b8abefbb4ad5046e8fa6b3aac486e5c8e1838cacfd88ff8f443f41c046654a9e3e2be172fac
+ct2: 4977c2991019d1726d5ef41848c0a9a98fec9a62e307196644fdb3aaeb54128b9c25c23b761f90dd47d79e8cd0e701443c68fdc80f733f02289b9ad75fda7aa4
+tag: 141ba2a0dfa3a66c73e0cb83ae2842a5
+"""
+```
+
+## Solution
+For this challenge we are given 2 ciphertexts, one encrypted with CTR and the other with GCM using the same key.
 
 Notice that the length of iv + PREFIX is exactly 32 bytes, which is 2 AES blocks so that's quite sus.
-
-![CTR visualization](image.png)
-
-![GCM visualization](image-1.png)
-
-We can see that for both examples, they use a XOR keystream with the plaintext.
-
-The difference is that the counter value that is used. The images above aren't really correct.
 
 Referring to [this article](https://stackoverflow.com/questions/64565666/different-generated-ciphertext-from-aes-ctr-aes-gcm), there is this snippet:
 ```python
@@ -63,4 +91,4 @@ print(unpad(pt1+pt2, 16))  # b'Pgc52u4lJT3V8O44IG7nBIMAC'
 
 Password: `Pgc52u4lJT3V8O44IG7nBIMAC`
 
-Flag: `bctf{d1ff3r3nt-m0d3s?But-s4m3_pr1m1t1v3}`
+Submitting the password on the website gives us the flag: `bctf{d1ff3r3nt-m0d3s?But-s4m3_pr1m1t1v3}`

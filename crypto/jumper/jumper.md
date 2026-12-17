@@ -1,4 +1,36 @@
 # Jumper
+## Overview
+|Difficulty|Solves|
+|-|-|
+|Hard|9|
+
+Concepts:
+- AES-GCM, AES-CTR
+
+dist.py:
+```python
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import pad
+from os import urandom
+
+flag = open('flag.txt','rb').read()
+key = urandom(16)
+
+iv = bytes.fromhex(input("Enter IV (HEX): "))[:12]
+
+pt = pad(iv + flag, 16)
+print("Padded message:", pt)
+cipher1 = AES.new(key, AES.MODE_CTR, nonce=iv)
+cipher2 = AES.new(key, AES.MODE_GCM, nonce=iv)
+ct1 = cipher1.encrypt(pt)
+ct2, tag = cipher2.encrypt_and_digest(pt)
+
+print("ct1:", ct1.hex())
+print("ct2:", ct2.hex())
+print("tag:", tag.hex())
+```
+
+## Solution
 This challenge is similar to `Back on Track`, where they use the same nonce for CTR and GCM.
 
 The difference is that we do not have known prefix of 32-bytes, now we only have 16-bytes (12-byte IV + 4-byte flag prefix).
@@ -64,14 +96,7 @@ We can find the formal GCM spec here: https://luca-giuzzi.unibs.it/corsi/Support
 
 I tried implementing it using functions from this website (https://jhafranco.com/2013/05/31/aes-gcm-implementation-in-python/), but it seems like the output values are far too random and will likely not be useful.
 
-Looking back at the challenge, we also know some more plaintext bytes:
-1. Open brace `{`
-2. Close brace `}` and padding
-
-We can add these to our script but it is still not enough when running on remote. It only works if the padding is at least 14 bytes long (16 characters from 14 padding + `{}`).
-
-
-# Using the Tag (after the CTF)
+## Using the Tag (after the CTF)
 I found another website with a clearer python implementation: https://laoutaris.cc/blog/aes_gcm_guide/
 
 We can see the GCM encrypt function:
@@ -104,6 +129,7 @@ We can indeed calculate it, since:
 
 # Solve script
 ```python
+# taken from: https://laoutaris.cc/blog/aes_gcm_guide/
 SBOX = [
 0x63,0x7c,0x77,0x7b,0xf2,0x6b,0x6f,0xc5,0x30,0x01,0x67,0x2b,0xfe,0xd7,0xab,0x76,
 0xca,0x82,0xc9,0x7d,0xfa,0x59,0x47,0xf0,0xad,0xd4,0xa2,0xaf,0x9c,0xa4,0x72,0xc0,

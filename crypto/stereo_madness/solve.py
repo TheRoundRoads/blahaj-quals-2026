@@ -26,9 +26,9 @@ def quad_solve(a, b, c):
 
 a = 1
 b = -hint
-c = n
+c_ = n
 
-p, q = quad_solve(a, b, c)
+p, q = quad_solve(a, b, c_)
 print(f"{p=}")
 print(f"{q=}")
 
@@ -43,4 +43,4 @@ print(f"{d=}")
 
 assert (e*d) % phi == 1
 
-# print(long_to_bytes(pow(c, d, n)))
+print("Flag:", long_to_bytes(pow(c, d, n)))

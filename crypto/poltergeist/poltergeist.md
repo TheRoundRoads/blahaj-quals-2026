@@ -1,5 +1,14 @@
 # Poltergeist
-Distribution:
+## Overview
+|Difficulty|Solves|
+|-|-|
+|Easy|48|
+
+Concepts:
+- Elliptic Curve
+- Simultaneous equations
+
+chall.py:
 ```python
 # Ghost Curve:
 # y^2 = x^3 + ??? x + ?? (mod p)
@@ -11,6 +20,7 @@ p = 2**512 - 569        # prime modulus
 # Q = (133713371337, 5951210342571451265496903119671241226505399674579450372388509293377891513365238105521564901694899853454267126019224271938139557678568202189664334461607088)
 ```
 
+## Solution
 We have an elliptic curve challenge and 2 points `(x1,y1)`, `(x2,y2)` with the 2 unknown parameters of the curve. 
 
 We can try to solve for `a` and `b`.
